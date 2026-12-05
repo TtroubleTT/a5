@@ -1,1 +1,23 @@
-<h1>Wiki works!</h1>
+<section class="container-fluid editor-container">
+  <div class="row">
+
+    <div class="col-12 col-md-9">
+      <h1>Wiki Page</h1>
+      @for (section of wikiService.sections; track section.id)
+      {
+        @if (section.type === wikiService.paragraph)
+        {
+          <app-paragraph-block></app-paragraph-block>
+        } @else if (section.type === wikiService.image)
+        {
+          <app-image-block></app-image-block>
+        }
+      }
+    </div>
+
+    <div class="col-12 col-md-3">
+      <app-block-selector (blockAdded)="wikiService.addBlock($event)"></app-block-selector>
+    </div>
+
+  </div>
+</section>

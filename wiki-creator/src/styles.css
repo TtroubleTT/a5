@@ -12,6 +12,10 @@ main {
   flex: 1;
 }
 
+section {
+  padding: 20px 40px;
+}
+
 h1, h2, h3, h4 {
   background: linear-gradient(270deg, #2E4FC6, #ED4182);
   background-size: 200% 200%;
@@ -19,4 +23,9 @@ h1, h2, h3, h4 {
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   animation: gradient-fade 6s ease infinite;
+}
+
+.editor-container {
+  padding-top: 20px;
+  padding-left: 50px;
 }
