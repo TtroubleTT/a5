@@ -1,0 +1,43 @@
+.top-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.navigation {
+  gap: 20px;
+  font-size: 20px;
+}
+
+.navigation .nav-link {
+  color: #D3D3D3;
+  transition: color 0.2s ease;
+}
+
+.navigation .nav-link:hover {
+  color: #A9A9A9;
+}
+
+.navigation .nav-link.active {
+  color: white;
+}
+
+.purple-black-gradient {
+  background: linear-gradient(
+    to right,
+    black 0%,
+    black 35%,
+    #310433 100%);
+}
+
+.title {
+  background: linear-gradient(270deg, #2E4FC6, #ED4182);
+  background-size: 200% 200%;
+  color: white;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradient-fade 6s ease infinite;
+  font-size: 2em;
+  font-weight: bold;
+  display: block;
+}

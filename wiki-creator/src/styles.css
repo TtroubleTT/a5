@@ -1,0 +1,22 @@
+/* You can add global styles to this file, and also import other style files */
+main {
+  font-family: 'Raleway', sans-serif;
+  background: linear-gradient(
+    to right,
+    #141414 0%,
+    #141414 35%,
+    #292929 100%);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+h1, h2, h3, h4 {
+  background: linear-gradient(270deg, #2E4FC6, #ED4182);
+  background-size: 200% 200%;
+  color: white;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradient-fade 6s ease infinite;
+}
