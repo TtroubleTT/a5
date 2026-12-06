@@ -17,6 +17,13 @@ export class ImageBlock extends BaseBlock {
     super(wikiService);
   }
 
+  ngOnInit() {
+    if (this.content)
+    {
+      this.imagePreview = this.content;
+    }
+  }
+
   onDragOver(event: DragEvent) {
     event.preventDefault();
     this.isDragging = true;
@@ -53,6 +60,8 @@ export class ImageBlock extends BaseBlock {
     }
 
     this.imagePreview = URL.createObjectURL(file);
+    this.content = this.imagePreview;
+    this.submit()
   }
 
 }
