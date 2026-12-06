@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import {Component, Input} from '@angular/core';
 import {FormsModule} from '@angular/forms';
+import {WikiService} from '../../services/wiki';
 
 @Component({
   selector: 'app-paragraph-block',
@@ -11,12 +12,18 @@ import {FormsModule} from '@angular/forms';
   styleUrl: './paragraph-block.css',
 })
 export class ParagraphBlock {
-  public paragraphContent: string = "";
+  @Input() id: string = "";
 
-  public submitted: boolean = false;
+  @Input() paragraphContent: string = "";
+
+  @Input() submitted: boolean = false;
+
+  constructor(public wikiService: WikiService) {
+  }
 
   submitParagraph()
   {
     this.submitted = true;
+    this.wikiService.update(this.id, this.submitted, this.paragraphContent);
   }
 }
