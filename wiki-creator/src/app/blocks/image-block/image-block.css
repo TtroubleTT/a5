@@ -1,0 +1,10 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+@media (max-width: 991px) {
+  :host {
+    text-align: center;
+  }
+}

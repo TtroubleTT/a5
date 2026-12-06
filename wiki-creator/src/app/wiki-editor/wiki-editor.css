@@ -1,0 +1,23 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.wiki-content {
+  width: 100%;
+}
+
+@media (max-width: 991px) {
+  .wiki-content {
+    width: 95%;
+    margin: 0 auto;
+    text-align: center;
+  }
+}
+
+@media (min-width: 1750px) {
+  .selector-column {
+    flex: 0 0 auto;
+    width: 16.666667%;
+  }
+}
