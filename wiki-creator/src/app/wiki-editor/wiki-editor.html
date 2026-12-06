@@ -16,6 +16,13 @@
             <app-header-block [id]="section.id" [content]="section.content"></app-header-block>
           }
         }
+
+        @if (wikiService.sections.length > 0)
+        {
+          <button (click)="submitPage()" class="button">
+            Submit Page
+          </button>
+        }
       </div>
     </div>
 

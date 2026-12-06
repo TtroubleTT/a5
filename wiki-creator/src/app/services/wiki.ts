@@ -1,4 +1,7 @@
 import { Injectable } from '@angular/core';
+import {WikiPage} from '../models/wiki-page';
+import {StorageService} from './storage';
+import {WikiBlock} from '../models/wiki-block';
 
 @Injectable({
   providedIn: 'root',
@@ -8,29 +11,106 @@ export class WikiService {
   public image: string = "image";
   public header: string = "header";
 
-  public sections: any[] = [];
+  private pageIdsKey:string = "page-ids";
+  private pagePrefixKey:string = "page:";
+
+  public currentPage: WikiPage | null = null;
+
+  constructor(private storageService: StorageService) {
+  }
+
+  get sections(): WikiBlock[] {
+    return this.currentPage?.sections ?? [];
+  }
+
+  public createPage(title: string)
+  {
+    console.log("creating new page");
+    this.currentPage  = {
+      id: crypto.randomUUID(),
+      title: title,
+      sections: [],
+    };
+  }
 
   public addBlock(type: string)
   {
-    this.sections.push({
+    if (!this.currentPage)
+    {
+      return;
+    }
+
+    const block: WikiBlock = {
       id: crypto.randomUUID(),
       type: type,
-      content: "",
-    });
+      content: ""
+    };
+
+    this.sections.push(block);
   }
 
   public updateBlock(id:string, content: any)
   {
-    const section = this.sections.find(section => section.id === id);
-
-    if (section)
+    if (!this.currentPage)
     {
-      section.content = content;
+      return;
+    }
+
+    const block = this.sections.find(section => section.id === id);
+
+    if (block)
+    {
+      block.content = content;
     }
   }
 
   public deleteBlock(id:string)
   {
-    this.sections = this.sections.filter(section => section.id !== id);
+    if (!this.currentPage)
+    {
+      return;
+    }
+
+    this.currentPage.sections = this.sections.filter(section => section.id !== id);
+  }
+
+  public async submitPage()
+  {
+    if (!this.currentPage)
+    {
+      return;
+    }
+
+    const pageIds: string[] = await  this.storageService.get(this.pageIdsKey) ?? [];
+
+    if (!pageIds.includes(this.currentPage.id))
+    {
+      pageIds.push(this.currentPage.id);
+    }
+
+    await this.storageService.set(this.pageIdsKey, pageIds);
+    await this.storageService.set(this.pagePrefixKey + this.currentPage.id, this.currentPage);
+    this.currentPage = null;
+  }
+
+  public async getSavedPages(): Promise<WikiPage[]> {
+    const pageIds: string[] = await this.storageService.get(this.pageIdsKey) ?? [];
+    const pages: WikiPage[] = [];
+
+    for (const id of pageIds)
+    {
+      const page: WikiPage | null = await this.storageService.get(this.pagePrefixKey + id);
+      if (page)
+      {
+        pages.push(page);
+      }
+    }
+
+    return pages;
+  }
+
+  public async clear()
+  {
+    await this.storageService.reset();
   }
 }

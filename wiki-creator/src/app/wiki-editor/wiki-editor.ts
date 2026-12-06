@@ -4,6 +4,7 @@ import {ParagraphBlock} from '../blocks/paragraph-block/paragraph-block';
 import {ImageBlock} from '../blocks/image-block/image-block';
 import {WikiService} from '../services/wiki';
 import {HeaderBlock} from '../blocks/header-block/header-block';
+import {Router} from '@angular/router';
 
 @Component({
   selector: 'app-wiki-editor',
@@ -13,6 +14,21 @@ import {HeaderBlock} from '../blocks/header-block/header-block';
 })
 export class WikiEditor {
 
-  constructor(public wikiService: WikiService) {
+  constructor(public wikiService: WikiService, private router: Router) {
+  }
+
+  ngOnInit() {
+    if (this.wikiService.currentPage)
+    {
+      return;
+    }
+
+    this.wikiService.createPage("New Page");
+  }
+
+  public async submitPage()
+  {
+    await this.wikiService.submitPage();
+    await this.router.navigate(['/']);
   }
 }
