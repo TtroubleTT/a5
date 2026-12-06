@@ -1,7 +1,8 @@
 <section>
   <textarea
+    #editor
     [(ngModel)]="paragraphContent"
-    (input)="resizeTextarea($event)"
+    (input)="resizeTextarea(editor)"
     (blur)="submitParagraph()"
     placeholder="Add paragraph information..."
     rows="2"

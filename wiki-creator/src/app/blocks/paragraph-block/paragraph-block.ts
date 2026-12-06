@@ -1,4 +1,4 @@
-import {Component, Input} from '@angular/core';
+import {Component, ElementRef, Input, SimpleChanges, ViewChild} from '@angular/core';
 import {FormsModule} from '@angular/forms';
 import {WikiService} from '../../services/wiki';
 
@@ -16,7 +16,19 @@ export class ParagraphBlock {
 
   @Input() paragraphContent: string = "";
 
+  @ViewChild('editor') editor!: ElementRef<HTMLTextAreaElement>;
+
   constructor(public wikiService: WikiService) {
+  }
+
+  ngOnChanges(changes: SimpleChanges) {
+    if (changes['paragraphContent']) {
+      setTimeout(() => {
+        if (this.editor) {
+          this.resizeTextarea(this.editor.nativeElement);
+        }
+      });
+    }
   }
 
   submitParagraph()
@@ -24,9 +36,8 @@ export class ParagraphBlock {
     this.wikiService.update(this.id, this.paragraphContent);
   }
 
-  resizeTextarea(event: Event) {
-    const textarea = event.target as HTMLTextAreaElement;
-
+  resizeTextarea(textarea: HTMLTextAreaElement) {
+    console.log("hi")
     textarea.style.height = 'auto';
     textarea.style.height = textarea.scrollHeight + 'px';
   }
