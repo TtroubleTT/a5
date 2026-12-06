@@ -1,6 +1,7 @@
-import {Input} from '@angular/core';
+import {Directive, Input} from '@angular/core';
 import {WikiService} from '../../services/wiki';
 
+@Directive()
 export class BaseBlock {
   @Input() id: string = "";
 

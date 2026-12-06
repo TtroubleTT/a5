@@ -11,7 +11,7 @@
             <app-paragraph-block [id]="section.id" [content]="section.content"></app-paragraph-block>
           } @else if (section.type === wikiService.image)
           {
-            <app-image-block></app-image-block>
+            <app-image-block [id]="section.id" [content]="section.content"></app-image-block>
           }
         }
       </div>
