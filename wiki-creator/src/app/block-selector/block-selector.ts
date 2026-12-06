@@ -9,13 +9,11 @@ import {WikiService} from '../services/wiki';
   styleUrl: './block-selector.css',
 })
 export class BlockSelector {
-  public blockAdded = output<string>();
-
   constructor(public wikiService: WikiService) {
   }
 
   addBlock(type: string)
   {
-    this.blockAdded.emit(type);
+    this.wikiService.addBlock(type);
   }
 }
