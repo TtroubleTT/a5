@@ -3,7 +3,7 @@
     <button
       type="button"
       class="delete-button"
-      (click)="deleteParagraph()"
+      (click)="delete()"
       aria-label="Delete">
       &#128465;
     </button>
@@ -11,9 +11,9 @@
 
   <textarea
     #editor
-    [(ngModel)]="paragraphContent"
+    [(ngModel)]="content"
     (input)="resizeTextarea(editor)"
-    (blur)="submitParagraph()"
+    (blur)="submit()"
     placeholder="Add paragraph information..."
     rows="2"
     class="paragraph">

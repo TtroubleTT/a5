@@ -8,7 +8,7 @@
         {
           @if (section.type === wikiService.paragraph)
           {
-            <app-paragraph-block [id]="section.id" [paragraphContent]="section.content"></app-paragraph-block>
+            <app-paragraph-block [id]="section.id" [content]="section.content"></app-paragraph-block>
           } @else if (section.type === wikiService.image)
           {
             <app-image-block></app-image-block>
