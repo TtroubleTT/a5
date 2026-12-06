@@ -1,1 +1,15 @@
-<h1>Paragraph block</h1>
+<section>
+  @if (!submitted)
+  {
+    <textarea
+      [(ngModel)]="paragraphContent"
+      placeholder="Add paragraph information..."
+      rows="6"
+    class="paragraph-editor">
+    </textarea>
+    <button (click)="submitParagraph()" class="button">Submit</button>
+  } @else {
+    <div [innerHTML]="paragraphContent" class="paragraph-display"></div>
+  }
+
+</section>

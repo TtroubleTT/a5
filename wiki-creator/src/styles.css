@@ -3,9 +3,9 @@ main {
   font-family: 'Raleway', sans-serif;
   background: linear-gradient(
     to right,
-    #141414 0%,
-    #141414 35%,
-    #292929 100%);
+    #242323 0%,
+    #1f1e1e 35%,
+    #1f1e1e 100%);
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -23,4 +23,25 @@ h1, h2, h3, h4 {
 
 .editor-container {
   padding-top: 40px;
+}
+
+.button
+{
+  display: block;
+  width: fit-content;
+  margin-bottom: 20px;
+  padding: 10px 25px;
+
+  background: linear-gradient(90deg, #2E4FC6, #ED4182);
+  color: white;
+  border: 2px solid #444;
+  border-radius: 8px;
+
+  text-decoration: none;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.button:hover
+{
+  border: 2px solid #ED4182;
 }
