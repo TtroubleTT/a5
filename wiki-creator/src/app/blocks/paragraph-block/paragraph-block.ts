@@ -33,7 +33,12 @@ export class ParagraphBlock {
 
   submitParagraph()
   {
-    this.wikiService.update(this.id, this.paragraphContent);
+    this.wikiService.updateBlock(this.id, this.paragraphContent);
+  }
+
+  deleteParagraph()
+  {
+    this.wikiService.deleteBlock(this.id);
   }
 
   resizeTextarea(textarea: HTMLTextAreaElement) {

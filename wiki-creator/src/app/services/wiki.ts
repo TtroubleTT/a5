@@ -18,7 +18,7 @@ export class WikiService {
     });
   }
 
-  public update(id:string, content: any)
+  public updateBlock(id:string, content: any)
   {
     const section = this.sections.find(section => section.id === id);
 
@@ -26,5 +26,10 @@ export class WikiService {
     {
       section.content = content;
     }
+  }
+
+  public deleteBlock(id:string)
+  {
+    this.sections = this.sections.filter(section => section.id !== id);
   }
 }

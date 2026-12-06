@@ -19,6 +19,11 @@ textarea::placeholder {
   color: #aaa;
 }
 
+.paragraph-container {
+  position: relative;
+  width: 100%;
+}
+
 .paragraph {
   width: 100%;
   box-sizing: border-box;
@@ -35,4 +40,27 @@ textarea::placeholder {
 
   resize: none;
   overflow: hidden;
+}
+
+.paragraph-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.delete-button {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  z-index: 1;
+
+  background: transparent;
+  color: #aaa;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.delete-button:hover {
+  color: #ED4182;
 }

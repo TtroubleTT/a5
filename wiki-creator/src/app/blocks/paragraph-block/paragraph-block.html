@@ -1,4 +1,14 @@
-<section>
+<section class="paragraph-container">
+  <div class="paragraph-actions">
+    <button
+      type="button"
+      class="delete-button"
+      (click)="deleteParagraph()"
+      aria-label="Delete">
+      &#128465;
+    </button>
+  </div>
+
   <textarea
     #editor
     [(ngModel)]="paragraphContent"
