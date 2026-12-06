@@ -46,7 +46,3 @@ textarea::placeholder {
   display: flex;
   justify-content: flex-end;
 }
-
-.delete-button:hover {
-  color: #ED4182;
-}

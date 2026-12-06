@@ -3,10 +3,11 @@ import {BlockSelector} from '../block-selector/block-selector';
 import {ParagraphBlock} from '../blocks/paragraph-block/paragraph-block';
 import {ImageBlock} from '../blocks/image-block/image-block';
 import {WikiService} from '../services/wiki';
+import {HeaderBlock} from '../blocks/header-block/header-block';
 
 @Component({
   selector: 'app-wiki-editor',
-  imports: [BlockSelector, ParagraphBlock, ImageBlock],
+  imports: [BlockSelector, ParagraphBlock, ImageBlock, HeaderBlock],
   templateUrl: './wiki-editor.html',
   styleUrl: './wiki-editor.css',
 })

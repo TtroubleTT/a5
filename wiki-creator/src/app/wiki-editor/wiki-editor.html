@@ -3,7 +3,6 @@
 
     <div class="col-12 col-md-6 col-lg-8 col-xxl-8">
       <div class="wiki-content">
-        <h1>Wiki Page</h1>
         @for (section of wikiService.sections; track section.id)
         {
           @if (section.type === wikiService.paragraph)
@@ -12,6 +11,9 @@
           } @else if (section.type === wikiService.image)
           {
             <app-image-block [id]="section.id" [content]="section.content"></app-image-block>
+          } @else if (section.type === wikiService.header)
+          {
+            <app-header-block [id]="section.id" [content]="section.content"></app-header-block>
           }
         }
       </div>

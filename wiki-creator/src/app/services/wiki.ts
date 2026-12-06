@@ -6,6 +6,7 @@ import { Injectable } from '@angular/core';
 export class WikiService {
   public paragraph: string = "paragraph";
   public image: string = "image";
+  public header: string = "header";
 
   public sections: any[] = [];
 

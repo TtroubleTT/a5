@@ -20,10 +20,6 @@
   margin-bottom: 20px;
 }
 
-.delete-button:hover {
-  color: #ED4182;
-}
-
 .drop-zone {
   width: 95%;
   margin: 0 auto 10px;

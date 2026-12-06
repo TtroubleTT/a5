@@ -1,0 +1,15 @@
+<section class="header-container">
+  <input
+    type="text"
+    [(ngModel)]="content"
+    (blur)="submit()"
+    placeholder="Enter a heading..."
+    class="header-editor">
+  <button
+    type="button"
+    class="delete-button"
+    (click)="delete()"
+    aria-label="Delete">
+    &#128465;
+  </button>
+</section>

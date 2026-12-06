@@ -1,0 +1,36 @@
+.header-container {
+  position: relative;
+  width: 100%;
+}
+
+.header-editor {
+  width: 100%;
+  box-sizing: border-box;
+
+  font-size: 2.5rem;
+  font-weight: bold;
+  font-family: inherit;
+  color: white;
+
+  background: transparent;
+  border: 2px solid transparent;
+  border-radius: 8px;
+
+  padding: 10px;
+}
+
+.header-editor::placeholder {
+  color: #777;
+}
+
+.header-editor:hover {
+  color: #ED4182;
+  cursor: pointer;
+}
+
+.header-editor:focus {
+  color: white;
+  outline: none;
+  border-color: transparent;
+  background: transparent;
+}
