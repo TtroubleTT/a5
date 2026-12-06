@@ -19,23 +19,7 @@ textarea::placeholder {
   color: #aaa;
 }
 
-.paragraph-editor {
-  width: 100%;
-  resize: vertical;
-  box-sizing: border-box;
-
-  color: white;
-  background-color: #0d0c0c;
-  border: 2px solid #444;
-  border-radius: 8px;
-  padding: 15px;
-
-  font-family: 'Raleway', sans-serif;
-  font-size: 15px;
-  margin-bottom: 20px;
-}
-
-.paragraph-display {
+.paragraph {
   width: 100%;
   box-sizing: border-box;
 
@@ -48,4 +32,7 @@ textarea::placeholder {
   overflow-wrap: anywhere;
 
   margin-bottom: 20px;
+
+  resize: none;
+  overflow: hidden;
 }

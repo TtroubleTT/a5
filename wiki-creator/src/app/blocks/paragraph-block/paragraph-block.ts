@@ -16,14 +16,18 @@ export class ParagraphBlock {
 
   @Input() paragraphContent: string = "";
 
-  @Input() submitted: boolean = false;
-
   constructor(public wikiService: WikiService) {
   }
 
   submitParagraph()
   {
-    this.submitted = true;
-    this.wikiService.update(this.id, this.submitted, this.paragraphContent);
+    this.wikiService.update(this.id, this.paragraphContent);
+  }
+
+  resizeTextarea(event: Event) {
+    const textarea = event.target as HTMLTextAreaElement;
+
+    textarea.style.height = 'auto';
+    textarea.style.height = textarea.scrollHeight + 'px';
   }
 }

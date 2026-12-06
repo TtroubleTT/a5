@@ -14,18 +14,16 @@ export class WikiService {
     this.sections.push({
       id: crypto.randomUUID(),
       type: type,
-      submitted: false,
       content: "",
     });
   }
 
-  public update(id:string, submitted: boolean, content: any)
+  public update(id:string, content: any)
   {
     const section = this.sections.find(section => section.id === id);
 
     if (section)
     {
-      section.submitted = submitted;
       section.content = content;
     }
   }
