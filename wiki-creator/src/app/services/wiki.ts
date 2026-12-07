@@ -23,12 +23,12 @@ export class WikiService {
     return this.currentPage?.sections ?? [];
   }
 
-  public createPage(title: string)
+  public createPage()
   {
-    console.log("creating new page");
     this.currentPage  = {
       id: crypto.randomUUID(),
-      title: title,
+      title: "New Page",
+      image: null,
       sections: [],
     };
   }

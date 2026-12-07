@@ -5,10 +5,11 @@ import {ImageBlock} from '../blocks/image-block/image-block';
 import {WikiService} from '../services/wiki';
 import {HeaderBlock} from '../blocks/header-block/header-block';
 import {Router} from '@angular/router';
+import {PageDetails} from '../page-details/page-details';
 
 @Component({
   selector: 'app-wiki-editor',
-  imports: [BlockSelector, ParagraphBlock, ImageBlock, HeaderBlock],
+  imports: [BlockSelector, ParagraphBlock, ImageBlock, HeaderBlock, PageDetails],
   templateUrl: './wiki-editor.html',
   styleUrl: './wiki-editor.css',
 })
@@ -23,7 +24,7 @@ export class WikiEditor {
       return;
     }
 
-    this.wikiService.createPage("New Page");
+    this.wikiService.createPage();
   }
 
   public async submitPage()
