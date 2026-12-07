@@ -1,1 +1,20 @@
-<h1>Wiki viewer</h1>
+<div class="container-fluid wiki-viewer">
+  @if (page() !== null) {
+    @for (section of page()!.sections; track section.id) {
+      @if (section.type === 'header') {
+        <h2 class="wiki-header" [innerHTML]="section.content"></h2>
+      }
+      @else if (section.type === 'paragraph') {
+        <div
+          class="wiki-paragraph"
+          [innerHTML]="section.content">
+        </div>
+      }
+      @else if (section.type === 'image') {
+        <div class="wiki-image-container">
+          <img [src]="section.content" alt="Wiki image">
+        </div>
+      }
+    }
+  }
+</div>
