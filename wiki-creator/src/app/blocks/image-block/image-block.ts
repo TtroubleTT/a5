@@ -60,8 +60,15 @@ export class ImageBlock extends BaseBlock {
     }
 
     this.imagePreview = URL.createObjectURL(file);
-    this.content = this.imagePreview;
-    this.submit()
+
+    const reader = new FileReader();
+
+    reader.onload = () => {
+      this.content = reader.result as string;
+      this.submit();
+    };
+
+    reader.readAsDataURL(file);
   }
 
 }

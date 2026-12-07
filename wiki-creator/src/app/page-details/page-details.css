@@ -27,6 +27,12 @@
   border-radius: 8px;
 }
 
+.page-details input:focus {
+  outline: none;
+  border-color: #ED4182;
+  box-shadow: 0 0 5px rgba(237, 65, 130, 0.5);
+}
+
 .image-upload {
   min-height: 150px;
   border: 2px dashed #555;

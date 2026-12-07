@@ -1,7 +1,29 @@
-<section>
-  <h1>home works!</h1>
+<div class="container-fluid home-container">
+
+  <h1>Wiki Pages</h1>
+  <br>
+
+  <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-4">
+
+    @for (page of pages(); track page.id) {
+      <div class="col">
+        <a [routerLink]="['/wiki', page.id]" class="wiki-card">
+
+          <h3>{{ page.title }}</h3>
+
+          @if (page.image) {
+            <img [src]="page.image" [alt]="page.title">
+          }
+
+        </a>
+
+      </div>
+    }
+
+  </div>
 
   <button (click)="clear()">
     Clear
   </button>
-</section>
+
+</div>

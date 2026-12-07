@@ -6,14 +6,12 @@ import {WikiService} from '../services/wiki';
 @Component({
   selector: 'app-page-details',
   imports: [
-    ImageBlock,
     FormsModule
   ],
   templateUrl: './page-details.html',
   styleUrl: './page-details.css',
 })
 export class PageDetails {
-  protected readonly crypto = crypto;
 
   constructor(public wikiService: WikiService) {
   }
@@ -61,7 +59,15 @@ export class PageDetails {
     }
 
     this.imagePreview = URL.createObjectURL(file);
-    this.wikiService.currentPage!.image = this.imagePreview;
+    const reader = new FileReader();
+
+    reader.onload = () => {
+      if (this.wikiService.currentPage) {
+        this.wikiService.currentPage.image = reader.result as string;
+      }
+    };
+
+    reader.readAsDataURL(file);
   }
 
   removeImage() {
