@@ -109,6 +109,15 @@ export class WikiService {
     return pages;
   }
 
+  public async deletePage(id: string)
+  {
+    const pageIds: string[] = await this.storageService.get(this.pageIdsKey) ?? [];
+    const updatedIds = pageIds.filter(pageId => pageId !== id);
+
+    await this.storageService.set(this.pageIdsKey, updatedIds);
+    await this.storageService.remove(this.pagePrefixKey + id);
+  }
+
   public async clear()
   {
     await this.storageService.reset();

@@ -22,6 +22,15 @@ export class Home implements OnInit {
     this.pages.set(await this.wikiService.getSavedPages());
   }
 
+  public async deletePage(id: string)
+  {
+    await this.wikiService.deletePage(id);
+
+    this.pages.update(pages =>
+      pages.filter(page => page.id !== id)
+    );
+  }
+
   public async clear()
   {
     await this.wikiService.clear();

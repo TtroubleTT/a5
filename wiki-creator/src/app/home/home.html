@@ -7,23 +7,27 @@
 
     @for (page of pages(); track page.id) {
       <div class="col">
-        <a [routerLink]="['/wiki', page.id]" class="wiki-card">
+        <div class="wiki-card">
+          <a [routerLink]="['/wiki', page.id]" class="wiki-card-link">
+            <h3>{{ page.title }}</h3>
 
-          <h3>{{ page.title }}</h3>
+            @if (page.image) {
+              <img [src]="page.image" [alt]="page.title">
+            }
+          </a>
 
-          @if (page.image) {
-            <img [src]="page.image" [alt]="page.title">
-          }
-
-        </a>
+          <button
+            type="button"
+            class="delete-button"
+            (click)="deletePage(page.id)"
+            aria-label="Delete wiki page">
+            &#128465;
+          </button>
+        </div>
 
       </div>
     }
 
   </div>
-
-  <button (click)="clear()">
-    Clear
-  </button>
 
 </div>

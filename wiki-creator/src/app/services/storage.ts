@@ -21,6 +21,11 @@ export class StorageService {
     return await storage.get(key);
   }
 
+  public async remove(key: string) {
+    const storage = await this._storage;
+    await storage.remove(key);
+  }
+
   public async reset() {
     const storage = await this._storage;
     await storage.clear();
